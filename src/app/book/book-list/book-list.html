@@ -1,0 +1,32 @@
+<section class="books-section">
+  <div class="section-header">
+    <h1>Available Books</h1>
+    <p>Explore our collection and add your next read to the cart.</p>
+  </div>
+
+  <div class="books-grid">
+    <!-- Note: track book.id (if available) instead of $index for better rendering performance -->
+    @for (book of books; track book.id ?? $index) {
+      <div class="book-card">
+        <div class="book-image-wrapper">
+          <img [src]="book.bookPic" [alt]="book.name" />
+          <span class="qty-badge" [class.out-of-stock]="book.quantity === 0">
+            {{ book.quantity > 0 ? 'In Stock: ' + book.quantity : 'Out of Stock' }}
+          </span>
+        </div>
+
+        <div class="book-info">
+          <h3 class="book-title">{{ book.name }}</h3>
+          <p class="book-author">by {{ book.author }}</p>
+
+          <div class="book-meta">
+            <span class="book-price">Rs. {{ book.price }}</span>
+            <button class="book-btn" [disabled]="book.quantity === 0">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

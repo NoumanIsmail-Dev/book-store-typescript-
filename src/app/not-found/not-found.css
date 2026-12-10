@@ -1,0 +1,214 @@
+.not-found-page {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  color: #e7e3d8;
+}
+
+.not-found-card {
+  max-width: 640px;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(8, 10, 8, 0.06);
+}
+
+/* Custom CSS Bookshelf Art */
+.bookshelf-scene {
+  max-width: 340px;
+  margin: 0 auto 2rem;
+}
+
+.shelf-books {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  height: 130px;
+  padding: 0 1rem;
+}
+
+.book {
+  width: 34px;
+  border-radius: 4px 4px 2px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease;
+}
+
+.book span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.book:hover {
+  transform: translateY(-8px);
+}
+
+.book-1 {
+  height: 105px;
+  background: #30332f;
+}
+
+.book-2 {
+  height: 118px;
+  background: #334155;
+}
+
+.book-404 {
+  height: 126px;
+  width: 42px;
+  background: #171917;
+  border: 2px solid #c7ad75;
+  color: #e2c78f;
+  font-size: 0.85rem;
+  box-shadow: 0 0 16px rgba(199, 173, 117, 0.3);
+}
+
+.missing-slot {
+  width: 36px;
+  height: 112px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: #f8fafc;
+}
+
+.book-3 {
+  height: 100px;
+  background: #c7ad75;
+}
+
+.book-4 {
+  height: 115px;
+  background: #171917;
+}
+
+.book-4.tilted {
+  transform: rotate(-10deg) translateX(4px);
+  transform-origin: bottom left;
+}
+
+.book-4.tilted:hover {
+  transform: rotate(-4deg) translateY(-6px);
+}
+
+.wooden-shelf {
+  height: 14px;
+  background: linear-gradient(180deg, #171917 0%, #30332f 100%);
+  border-radius: 6px;
+  box-shadow: 0 6px 12px rgba(8, 10, 8, 0.18);
+}
+
+/* Text & Joke Styling */
+.error-badge {
+  display: inline-block;
+  background: rgba(199, 173, 117, 0.15);
+  color: #e2c78f;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.not-found-card h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.85rem;
+  line-height: 1.25;
+  color: #e7e3d8;
+}
+
+.joke-text {
+  margin: 0 auto 1.5rem;
+  max-width: 500px;
+  color: #475569;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.quote-box {
+  background: #f8fafc;
+  border-left: 4px solid #c7ad75;
+  border-radius: 0 8px 8px 0;
+  padding: 0.9rem 1.25rem;
+  margin: 0 auto 2rem;
+  max-width: 460px;
+  text-align: left;
+}
+
+.quote-box p {
+  margin: 0 0 0.25rem;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #c9c6bb;
+}
+
+.quote-box span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* Buttons */
+.not-found-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  padding: 0.8rem 1.45rem;
+  background: #171917;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: #c7ad75;
+  color: #171917;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  padding: 0.78rem 1.35rem;
+  background: #ffffff;
+  color: #e7e3d8;
+  border: 1px solid #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  transition:
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #454841;
+  transform: translateY(-2px);
+}

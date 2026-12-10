@@ -1,0 +1,116 @@
+<div class="book-form-page">
+  <!-- Top Header -->
+  <div class="page-header">
+    <div>
+      <span class="badge">Catalog Management</span>
+      <h1>Add a New Book</h1>
+      <p>Enter the book details below to publish it to the library catalog.</p>
+    </div>
+    <a routerLink="/books" class="back-link">&larr; Back to Books</a>
+  </div>
+
+  <!-- Split Layout: Form Left, Preview & Tips Right -->
+  <div class="form-layout">
+    <!-- Left Column: Book Creation Form -->
+    <div class="form-card">
+      <h2>Book Information</h2>
+      <p class="form-subtitle">Fields match your db.json book structure.</p>
+
+      <form>
+        <div class="form-group">
+          <label for="bookName">Book Title</label>
+          <input id="bookName" type="text" placeholder="e.g. Atomic Habits" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookAuthor">Author Name</label>
+            <input id="bookAuthor" type="text" placeholder="e.g. James Clear" />
+          </div>
+
+          <div class="form-group">
+            <label for="bookGenre">Category / Genre</label>
+            <select id="bookGenre">
+              <option value="Self-Help">Self-Help</option>
+              <option value="Programming & Tech">Programming &amp; Tech</option>
+              <option value="Fiction">Fiction</option>
+              <option value="Business & Finance">Business &amp; Finance</option>
+              <option value="History & Biography">History &amp; Biography</option>
+              <option value="Academic">Academic</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookPrice">Price (Rs.)</label>
+            <input id="bookPrice" type="number" min="0" placeholder="e.g. 1450" />
+          </div>
+
+          <div class="form-group">
+            <label for="bookQuantity">Stock Quantity</label>
+            <input id="bookQuantity" type="number" min="0" placeholder="e.g. 12" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bookPic">Cover Image URL</label>
+          <input
+            id="bookPic"
+            type="url"
+            placeholder="https://example.com"
+          />
+          <span class="field-hint">Paste a direct image link for the book cover thumbnail.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="bookDescription">Short Description (Optional)</label>
+          <textarea
+            id="bookDescription"
+            rows="4"
+            placeholder="Write a brief summary of what readers will learn or enjoy..."
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Save Book to Catalog</button>
+          <a routerLink="/books" class="cancel-btn">Cancel</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Column: Card Preview & Tips -->
+    <aside class="preview-sidebar">
+      <div class="preview-box">
+        <span class="preview-label">Catalog Card Preview</span>
+
+        <div class="preview-card">
+          <div class="preview-image">
+            <img
+              src="https://placehold.co"
+              alt="Book Cover Preview"
+            />
+            <span class="preview-badge">In Stock: 12</span>
+          </div>
+          <div class="preview-info">
+            <h3>Book Title Preview</h3>
+            <p class="preview-author">by Author Name</p>
+            <div class="preview-meta">
+              <span class="preview-price">Rs. 1,450</span>
+              <span class="preview-pill">Add to Cart</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips-card">
+        <h3>Quick Catalog Tips</h3>
+        <ul>
+          <li>Use high-resolution vertical cover images for crisp cards.</li>
+          <li>Set stock quantity to <strong>0</strong> if the book is coming soon.</li>
+          <li>Double-check spelling of the author name for easy searching.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>

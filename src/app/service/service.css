@@ -1,0 +1,268 @@
+.services-page {
+  color: #e7e3d8;
+}
+
+/* 1. Hero Header */
+.services-hero {
+  background: linear-gradient(135deg, #30332f 0%, #171917 100%);
+  color: #ffffff;
+  padding: 4.5rem 1.5rem;
+  text-align: center;
+  border-radius: 12px;
+  margin: 1.5rem auto;
+  max-width: 1100px;
+}
+
+.hero-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.badge {
+  background: rgba(199, 173, 117, 0.15);
+  color: #e2c78f;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.services-hero h1 {
+  font-size: 2.35rem;
+  margin: 1rem 0;
+  line-height: 1.2;
+}
+
+.services-hero p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 2. Services Grid */
+.services-section {
+  max-width: 1100px;
+  margin: 3.5rem auto;
+  padding: 0 1.5rem;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-header.center {
+  text-align: center;
+}
+
+.section-header h2 {
+  font-size: 1.85rem;
+  margin: 0 0 0.4rem;
+  color: #e7e3d8;
+}
+
+.section-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(8, 10, 8, 0.04);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(8, 10, 8, 0.09);
+  border-color: #c7ad75;
+}
+
+.service-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #171917;
+  color: #e2c78f;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.service-card:hover .service-icon {
+  background: #c7ad75;
+  color: #171917;
+}
+
+.service-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  color: #e7e3d8;
+}
+
+.service-card p {
+  margin: 0 0 1.25rem;
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.service-perks {
+  list-style: none;
+  padding: 1rem 0 0;
+  margin: auto 0 0;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.service-perks li {
+  font-size: 0.875rem;
+  color: #aaa99f;
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.service-perks li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #e2c78f;
+  font-weight: 700;
+}
+
+/* 3. How It Works Steps */
+.steps-section {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 3.5rem 1.5rem;
+  margin: 3.5rem 0;
+}
+
+.steps-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.step-item {
+  text-align: center;
+  padding: 1rem;
+}
+
+.step-number {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #c7ad75;
+  color: #171917;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.step-item h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: #e7e3d8;
+}
+
+.step-item p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.925rem;
+  line-height: 1.5;
+}
+
+/* 4. Bottom CTA Banner */
+.cta-section {
+  max-width: 1100px;
+  margin: 0 auto 3.5rem;
+  padding: 0 1.5rem;
+}
+
+.cta-box {
+  background: #171917;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cta-box h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.6rem;
+}
+
+.cta-box p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: #c7ad75;
+  color: #171917;
+}
+
+.btn-secondary {
+  border: 1px solid #475569;
+  color: #ffffff;
+}

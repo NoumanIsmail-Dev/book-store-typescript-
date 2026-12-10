@@ -1,0 +1,18 @@
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Navbar } from './navbar/navbar';
+import { Footer } from './footer/footer';
+import { initFlowbite } from 'flowbite';
+@Component({
+  imports: [RouterOutlet,Navbar,Footer],
+  selector: 'app-root',
+  styleUrl: './app.css',
+  templateUrl: './app.html',
+})
+export class App {
+  protected readonly title = signal('kuch_bhi_library');
+
+   ngOnInit(): void {
+    initFlowbite();
+  }
+}

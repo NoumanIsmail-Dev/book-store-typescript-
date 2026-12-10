@@ -1,0 +1,157 @@
+.books-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-header h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.85rem;
+  color: #e7e3d8;
+}
+
+.section-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Card Container & Smooth Hover Lift */
+.book-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(8, 10, 8, 0.04);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(8, 10, 8, 0.1);
+  border-color: #c7ad75;
+}
+
+/* Image Container & Subtle Zoom */
+.book-image-wrapper {
+  position: relative;
+  background: #f8fafc;
+  padding: 1rem;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.book-image-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.book-card:hover .book-image-wrapper img {
+  transform: scale(1.05);
+}
+
+/* Stock Pill Badge */
+.qty-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: #171917;
+  color: #e2c78f;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.qty-badge.out-of-stock {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Card Details */
+.book-info {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.book-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #e7e3d8;
+}
+
+.book-author {
+  margin: 0 0 1.25rem;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+/* Price & Button Row */
+.book-meta {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.85rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.book-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #e7e3d8;
+}
+
+.book-btn {
+  padding: 0.5rem 0.9rem;
+  border: none;
+  border-radius: 6px;
+  background: #171917;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.book-btn:hover:not(:disabled) {
+  background: #c7ad75;
+  color: #171917;
+}
+
+.book-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.book-btn:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+}

@@ -1,0 +1,75 @@
+<div class="auth-page">
+  <div class="auth-container">
+    <!-- Left Branding & Perks Panel -->
+    <div class="auth-banner">
+      <span class="badge">Join MyLibrary</span>
+      <h1>Create Your Free Reader Account</h1>
+      <p>
+        Unlock access to thousands of physical and digital books, member discounts, and fast doorstep delivery across Karachi.
+      </p>
+
+      <ul class="perks-list">
+        <li>Borrow up to 5 books at a time</li>
+        <li>15% member discount on book purchases</li>
+        <li>24/7 access to e-books & study rooms</li>
+        <li>Free delivery on orders over Rs. 2,000</li>
+      </ul>
+    </div>
+
+    <!-- Right Registration Form Card -->
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>Sign Up</h2>
+        <p>Fill in your details below to get started.</p>
+      </div>
+
+      <form class="auth-form">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" placeholder="e.g. Ayesha Khan" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="you&#64;example.com" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" placeholder="0300-1234567" />
+          </div>
+
+          <div class="form-group">
+            <label for="city">City / Area</label>
+            <input id="city" type="text" placeholder="e.g. Karachi" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Create password" />
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" type="password" placeholder="Repeat password" />
+          </div>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" />
+          <span>I agree to the Terms of Service and Library Borrowing Rules.</span>
+        </label>
+
+        <button type="submit" class="submit-btn">Create Account</button>
+      </form>
+
+      <p class="auth-footer">
+        Already have an account?
+        <a routerLink="/login">Sign in here</a>
+      </p>
+    </div>
+  </div>
+</div>

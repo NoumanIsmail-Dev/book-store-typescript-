@@ -1,0 +1,806 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+:root {
+  --ink-950: #ddd8cc;
+  --ink-900: #c9c4b8;
+  --slate-700: #a9a79f;
+  --slate-500: #96958f;
+  --slate-200: #454841;
+  --slate-50: #262824;
+  --sky-400: #82bdd0;
+  --sky-600: #70aabd;
+  --paper: #1d1f1d;
+  --paper-bright: #292b28;
+  --gold: #c7ad75;
+  --page-width: 90vw;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 5px 16px rgba(30, 41, 59, 0.07), 0 1px 3px rgba(30, 41, 59, 0.05);
+  --shadow-lg: 0 24px 48px rgba(30, 41, 59, 0.13), 0 4px 10px rgba(30, 41, 59, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(199, 173, 117, 0.07), transparent 18rem),
+    radial-gradient(ellipse at 88% 22%, rgba(130, 189, 208, 0.055), transparent 22rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.012) 25%, transparent 25%) 0 0 / 24px 24px,
+    var(--paper);
+  color: var(--ink-950);
+  font-family: 'Google Sans Code', 'Segoe UI', monospace;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.logo,
+.book-title,
+.auth-header h2,
+.cart-header h1 {
+  font-family: 'Google Sans Code', 'Segoe UI', monospace;
+  text-wrap: balance;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+router-outlet + * {
+  flex: 1;
+  min-width: 0;
+  animation: route-enter 280ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(199, 173, 117, 0.48);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--sky-400);
+  color: var(--ink-950);
+}
+
+.category-card,
+.featured-card,
+.feature-card,
+.review-card,
+.value-card,
+.service-card,
+.info-card,
+.form-card,
+.cart-item,
+.auth-container,
+.detail-container,
+.not-found-card,
+.mission-card,
+.empty-cart {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 42%),
+    linear-gradient(145deg, #30332f, #272924);
+  border: 1px solid rgba(199, 173, 117, 0.16);
+  position: relative;
+  box-shadow:
+    0 14px 30px rgba(10, 12, 10, 0.18),
+    0 3px 8px rgba(10, 12, 10, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.category-card:hover,
+.featured-card:hover,
+.feature-card:hover,
+.value-card:hover,
+.service-card:hover,
+.info-card:hover,
+.cart-item:hover {
+  border-color: rgba(199, 173, 117, 0.48);
+  transform: translateY(-7px);
+  box-shadow:
+    0 24px 42px rgba(8, 10, 8, 0.28),
+    0 6px 12px rgba(8, 10, 8, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.category-card,
+.featured-card,
+.feature-card,
+.value-card,
+.service-card,
+.info-card,
+.review-card,
+.cart-item {
+  overflow: hidden;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    background 220ms ease;
+}
+
+.category-card::after,
+.feature-card::after,
+.value-card::after,
+.service-card::after,
+.info-card::after {
+  content: '';
+  position: absolute;
+  right: -24px;
+  bottom: -24px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid rgba(199, 173, 117, 0.12);
+  box-shadow:
+    0 0 0 12px rgba(199, 173, 117, 0.025),
+    0 0 0 24px rgba(199, 173, 117, 0.012);
+  pointer-events: none;
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease;
+}
+
+.category-card:hover::after,
+.feature-card:hover::after,
+.value-card:hover::after,
+.service-card:hover::after,
+.info-card:hover::after {
+  transform: scale(1.12);
+  border-color: rgba(199, 173, 117, 0.28);
+}
+
+.category-card {
+  border-left: 2px solid transparent;
+}
+
+.category-card:hover {
+  border-left-color: var(--gold);
+}
+
+.cat-tag,
+.category-tag,
+.stock-pill,
+.qty-badge,
+.delivery-pill,
+.free-tag {
+  box-shadow:
+    0 4px 12px rgba(8, 10, 8, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.featured-card,
+.book-card {
+  isolation: isolate;
+}
+
+.featured-card::before,
+.book-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  z-index: 3;
+  opacity: 0.7;
+}
+
+.featured-card:hover .stock-pill,
+.book-card:hover .qty-badge {
+  background: var(--gold);
+  color: #1d1f1d;
+  box-shadow: 0 6px 18px rgba(199, 173, 117, 0.14);
+}
+
+.feature-card,
+.value-card,
+.service-card,
+.info-card {
+  border-top: 1px solid rgba(199, 173, 117, 0.09);
+}
+
+.feature-num,
+.value-num,
+.service-icon {
+  box-shadow:
+    0 8px 18px rgba(8, 10, 8, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.review-card {
+  border-top: 2px solid rgba(199, 173, 117, 0.34);
+}
+
+.review-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 0.35rem;
+  right: 1rem;
+  color: rgba(199, 173, 117, 0.12);
+  font-family: Georgia, serif;
+  font-size: 5.5rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.review-text {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-box,
+.summary-card,
+.hours-card {
+  border: 1px solid rgba(198, 161, 91, 0.28);
+  box-shadow:
+    0 22px 42px rgba(8, 10, 8, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+}
+
+.featured-img,
+.book-image-wrapper,
+.item-image,
+.cover-box {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(199, 173, 117, 0.09), transparent 9rem),
+    linear-gradient(145deg, #30332f, #242623);
+  border-color: rgba(199, 173, 117, 0.16);
+}
+
+.btn,
+.submit-btn,
+.book-btn,
+.checkout-btn,
+.btn-primary,
+.btn-secondary {
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 14px rgba(8, 10, 8, 0.12);
+}
+
+.home-page,
+.books-section,
+.cart-page,
+.auth-page,
+.contact-page,
+.about-page,
+.services-page,
+.detail-page,
+.not-found-page {
+  color: var(--ink-950);
+}
+
+.home-page h1,
+.home-page h2,
+.home-page h3,
+.books-section h1,
+.books-section h2,
+.books-section h3,
+.cart-page h1,
+.cart-page h2,
+.cart-page h3,
+.auth-page h1,
+.auth-page h2,
+.auth-page h3,
+.contact-page h1,
+.contact-page h2,
+.contact-page h3,
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.services-page h1,
+.services-page h2,
+.services-page h3,
+.detail-page h1,
+.detail-page h2,
+.detail-page h3,
+.not-found-page h1,
+.not-found-page h2,
+.not-found-page h3 {
+  color: #e7e3d8;
+}
+
+.category-card p,
+.featured-info .author,
+.feature-card p,
+.review-text,
+.reviewer span,
+.section-header p,
+.story-text p,
+.mission-card p,
+.value-card p,
+.service-card p,
+.info-card p,
+.form-subtitle,
+.auth-header p,
+.cart-header p,
+.empty-cart p,
+.book-author,
+.book-description,
+.joke-text,
+.quote-box p,
+.cta-box p {
+  color: var(--slate-700) !important;
+}
+
+.features-band,
+.steps-section,
+.empty-cart,
+.mission-card {
+  background: #242623;
+  border-color: var(--slate-200);
+}
+
+.cta-box,
+.stats-grid,
+.summary-card,
+.hours-card,
+.hero,
+.features-band,
+.services-hero,
+.about-hero,
+.contact-hero {
+  border-color: rgba(199, 173, 117, 0.22);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.qty-control,
+.qty-btn,
+.btn-secondary,
+.clear-btn {
+  background: #292b28;
+  color: #e2ded3;
+  border-color: #4a4d47;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #92958e;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--sky-400);
+  box-shadow: 0 0 0 3px rgba(130, 189, 208, 0.15);
+}
+
+.review-card,
+.form-card,
+.auth-card,
+.detail-container,
+.not-found-card,
+.faq-item,
+.quote-box {
+  background: #292b28;
+  border-color: #454841;
+}
+
+.cart-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 2px;
+  border-radius: 999px;
+  background: rgba(199, 173, 117, 0);
+  transition:
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.cart-item:hover::after {
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(199, 173, 117, 0.28);
+}
+
+.item-image,
+.cover-box {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 18px rgba(8, 10, 8, 0.12);
+}
+
+.qty-control {
+  box-shadow:
+    0 5px 12px rgba(8, 10, 8, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.summary-card,
+.hours-card {
+  background: linear-gradient(145deg, rgba(199, 173, 117, 0.055), transparent 38%), #202521;
+  overflow: hidden;
+}
+
+.summary-card::before,
+.hours-card::before {
+  content: '';
+  position: absolute;
+  right: -3.5rem;
+  top: -3.5rem;
+  width: 7rem;
+  height: 7rem;
+  border: 1px solid rgba(199, 173, 117, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 14px rgba(199, 173, 117, 0.018),
+    0 0 0 28px rgba(199, 173, 117, 0.01);
+  pointer-events: none;
+}
+
+.summary-card,
+.hours-card {
+  position: relative;
+}
+
+.section-header h2,
+.section-header h1,
+.story-text h2,
+.form-card h2,
+.auth-header h2 {
+  position: relative;
+}
+
+.section-header h2::after,
+.story-text h2::after,
+.form-card h2::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin-top: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.featured-footer,
+.book-meta,
+.reviewer,
+.reprice,
+.wooden-shelf {
+  border-color: #454841;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* Keep every card and input on the night palette, even on lazy-loaded pages. */
+body .category-card,
+body .featured-card,
+body .feature-card,
+body .review-card,
+body .value-card,
+body .service-card,
+body .info-card,
+body .form-card,
+body .cart-item,
+body .auth-container,
+body .auth-card,
+body .detail-container,
+body .not-found-card,
+body .mission-card,
+body .empty-cart,
+body .faq-item,
+body .book-card,
+body .book-edit-container,
+body .book-new-container,
+body .panel,
+body .card {
+  background: #292b28 !important;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 42%) !important;
+  border-color: #454841 !important;
+  color: #ddd8cc !important;
+  box-shadow:
+    0 14px 30px rgba(8, 10, 8, 0.22),
+    0 3px 8px rgba(8, 10, 8, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+}
+
+body .featured-img,
+body .book-image-wrapper,
+body .item-image,
+body .cover-box,
+body .story-section,
+body .features-band,
+body .steps-section,
+body .map-placeholder,
+body .quote-box,
+body .qty-control,
+body .mission-card,
+body .empty-cart {
+  background: #242623 !important;
+  background-image:
+    radial-gradient(circle at 50% 38%, rgba(199, 173, 117, 0.055), transparent 9rem),
+    linear-gradient(145deg, #30332f, #242623) !important;
+  border-color: #454841 !important;
+}
+
+body .form-group input,
+body .form-group select,
+body .form-group textarea,
+body .checkbox-label,
+body .qty-control,
+body .qty-btn {
+  background: #222421 !important;
+  color: #e2ded3 !important;
+  border-color: #4a4d47 !important;
+}
+
+body .category-card h3,
+body .featured-info h3,
+body .feature-card h3,
+body .reviewer strong,
+body .value-card h3,
+body .service-card h3,
+body .info-card h3,
+body .book-title,
+body .book-card h3,
+body .item-title,
+body .form-card h2,
+body .auth-header h2,
+body .cart-header h1,
+body .empty-cart h2 {
+  color: #e8e4d8 !important;
+}
+
+body .category-card p,
+body .featured-info .author,
+body .feature-card p,
+body .review-text,
+body .reviewer span,
+body .value-card p,
+body .service-card p,
+body .info-card p,
+body .book-author,
+body .item-author,
+body .form-subtitle,
+body .auth-header p,
+body .cart-header p,
+body .empty-cart p,
+body .hours-intro,
+body .section-header p {
+  color: #aaa99f !important;
+}
+
+/* Header, footer, and page-heading contrast */
+.navbar-wrapper,
+.footer {
+  color: #ddd8cc;
+}
+
+.navbar-wrapper .logo {
+  color: #d0b985;
+  text-shadow: 0 2px 12px rgba(199, 173, 117, 0.12);
+}
+
+.navbar-wrapper .nav-links a,
+.navbar-wrapper .btn-login,
+.navbar-wrapper .cart-btn,
+.footer-links a,
+.footer-brand p,
+.footer-bottom {
+  color: #c9c6bb;
+}
+
+.navbar-wrapper .nav-links a:hover,
+.navbar-wrapper .nav-links a.active,
+.navbar-wrapper .cart-btn:hover,
+.navbar-wrapper .cart-btn.active,
+.navbar-wrapper .btn-login:hover,
+.navbar-wrapper .btn-login.active,
+.footer-links a:hover,
+.footer .logo {
+  color: #e1c993;
+}
+
+.footer-links h4,
+.footer-brand .logo,
+.footer-bottom p {
+  color: #eee9dc;
+}
+
+.footer {
+  background: linear-gradient(180deg, rgba(199, 173, 117, 0.035), transparent), #171917;
+  border-top-color: rgba(199, 173, 117, 0.22);
+  box-shadow: 0 -12px 28px rgba(8, 10, 8, 0.12);
+}
+
+body h1,
+body h2,
+body h3,
+body h4 {
+  color: #ece8dc;
+}
+
+body .hero h1,
+body .contact-hero h1,
+body .about-hero h1,
+body .services-hero h1,
+body .cta-box h2,
+body .summary-card h2,
+body .hours-card h3,
+body .auth-banner h1,
+body .auth-banner h2 {
+  color: #f4f0e4;
+  text-shadow: 0 2px 14px rgba(8, 10, 8, 0.28);
+}
+
+body .page-header h1,
+body .section-header h1,
+body .section-header h2,
+body .cart-header h1,
+body .story-text h2,
+body .form-card h2,
+body .auth-header h2,
+body .not-found-card h1,
+body .book-list .section-header h1 {
+  color: #f1eddf;
+  text-shadow: 0 3px 16px rgba(8, 10, 8, 0.18);
+}
+
+body .eyebrow,
+body .category-tag,
+body .cat-tag,
+body .info-badge,
+body .badge,
+body .error-badge {
+  color: #dec995;
+}
+
+/* Final contrast pass: keep all page headings readable against the charcoal theme. */
+body h1,
+body h2,
+body h3,
+body h4 {
+  color: #f1eddf !important;
+  text-shadow: 0 3px 18px rgba(8, 10, 8, 0.22);
+}
+
+body p,
+body label,
+body .form-subtitle,
+body .joke-text,
+body .review-text,
+body .book-description,
+body .feature-card p,
+body .value-card p,
+body .service-card p,
+body .info-card p,
+body .story-text p,
+body .mission-card p {
+  color: #aaa99f;
+}
+
+body .hero p,
+body .contact-hero p,
+body .about-hero p,
+body .services-hero p,
+body .cta-box p,
+body .auth-banner p,
+body .summary-row,
+body .summary-card,
+body .hours-card,
+body .hours-intro {
+  color: #c5c3b7;
+}
+
+body .nav-links a,
+body .btn-login,
+body .cart-btn,
+body .footer-links a,
+body .footer-brand p,
+body .footer-bottom p {
+  color: #bebcb2;
+}
+
+body .nav-links a:hover,
+body .nav-links a.active,
+body .btn-login:hover,
+body .btn-login.active,
+body .cart-btn:hover,
+body .cart-btn.active,
+body .footer-links a:hover,
+body .footer .logo,
+body .navbar .logo {
+  color: #e2c78f;
+}
+
+body .btn-register,
+body .cart-badge,
+body .stock-pill,
+body .qty-badge,
+body .delivery-pill,
+body .category-tag,
+body .cat-tag,
+body .info-badge,
+body .badge,
+body .error-badge {
+  background: #c7ad75;
+  color: #171917;
+  border-color: rgba(199, 173, 117, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+}

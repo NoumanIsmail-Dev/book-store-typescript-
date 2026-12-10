@@ -1,0 +1,115 @@
+<div class="book-edit-page">
+  <!-- Top Header -->
+  <div class="page-header">
+    <div>
+      <span class="badge">Catalog Editor</span>
+      <h1>Edit Book Details</h1>
+      <p>Update book information, adjust stock quantity, or remove the listing.</p>
+    </div>
+    <a routerLink="/books" class="back-link">&larr; Back to Books</a>
+  </div>
+
+  <!-- Split Layout: Form Left, Current Record & Danger Zone Right -->
+  <div class="edit-layout">
+    <!-- Left Column: Edit Form -->
+    <div class="form-card">
+      <div class="card-top">
+        <h2>Update Book Information</h2>
+        <span class="id-pill">Book ID: #101</span>
+      </div>
+      <p class="form-subtitle">Modify any field below and click "Save Changes" to update db.json.</p>
+
+      <form>
+        <div class="form-group">
+          <label for="bookName">Book Title</label>
+          <input id="bookName" type="text" value="Atomic Habits" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookAuthor">Author Name</label>
+            <input id="bookAuthor" type="text" value="James Clear" />
+          </div>
+
+          <div class="form-group">
+            <label for="bookGenre">Category / Genre</label>
+            <select id="bookGenre">
+              <option value="Self-Help" selected>Self-Help</option>
+              <option value="Programming & Tech">Programming &amp; Tech</option>
+              <option value="Fiction">Fiction</option>
+              <option value="Business & Finance">Business &amp; Finance</option>
+              <option value="History & Biography">History &amp; Biography</option>
+              <option value="Academic">Academic</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookPrice">Price (Rs.)</label>
+            <input id="bookPrice" type="number" min="0" value="1450" />
+          </div>
+
+          <div class="form-group">
+            <label for="bookQuantity">Stock Quantity</label>
+            <input id="bookQuantity" type="number" min="0" value="12" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bookPic">Cover Image URL</label>
+          <input
+            id="bookPic"
+            type="url"
+            value="https://placehold.co"
+          />
+          <span class="field-hint">Replace the URL above to update the cover thumbnail.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="bookDescription">Short Description</label>
+          <textarea id="bookDescription" rows="4">An easy and proven way to build good habits and break bad ones. Packed with practical strategies that reveal how tiny daily changes compound into remarkable results.</textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Save Changes</button>
+          <a routerLink="/books" class="cancel-btn">Cancel</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Column: Cover Preview & Delete Zone -->
+    <aside class="edit-sidebar">
+      <div class="preview-box">
+        <span class="preview-label">Current Cover Preview</span>
+
+        <div class="preview-card">
+          <div class="preview-image">
+            <img
+              src="https://placehold.co"
+              alt="Atomic Habits"
+            />
+            <span class="preview-badge">In Stock: 12</span>
+          </div>
+          <div class="preview-info">
+            <h3>Atomic Habits</h3>
+            <p class="preview-author">by James Clear</p>
+            <div class="preview-meta">
+              <span class="preview-price">Rs. 1,450</span>
+              <span class="status-dot">Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danger Zone Card -->
+      <div class="danger-card">
+        <h3>Danger Zone</h3>
+        <p>
+          Permanently remove this book from the library catalog. This action cannot be undone.
+        </p>
+        <button type="button" class="delete-btn">Delete Book</button>
+      </div>
+    </aside>
+  </div>
+</div>

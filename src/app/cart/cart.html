@@ -1,0 +1,107 @@
+<div class="cart-page">
+  <!-- Header -->
+  <div class="cart-header">
+    <div>
+      <h1>Your Reading Cart</h1>
+      <p>Review your selected books before proceeding to checkout.</p>
+    </div>
+    <a routerLink="/books" class="continue-link">&larr; Continue Browsing</a>
+  </div>
+
+  <!-- Main Cart Layout (Items Left, Summary Right) -->
+  <div class="cart-layout">
+    <!-- Left Column: Cart Items List -->
+    <div class="cart-items">
+      <!-- Sample Item 1 -->
+      <div class="cart-item">
+        <div class="item-image">
+          <img src="https://placehold.co" alt="Atomic Habits" />
+        </div>
+
+        <div class="item-details">
+          <div class="item-top">
+            <div>
+              <h3 class="item-title">Atomic Habits</h3>
+              <p class="item-author">by James Clear</p>
+            </div>
+            <button type="button" class="remove-btn" aria-label="Remove item">Remove</button>
+          </div>
+
+          <div class="item-bottom">
+            <div class="qty-control">
+              <button type="button" class="qty-btn">−</button>
+              <span class="qty-value">1</span>
+              <button type="button" class="qty-btn">+</button>
+            </div>
+            <span class="item-price">Rs. 1,450</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample Item 2 -->
+      <div class="cart-item">
+        <div class="item-image">
+          <img src="https://placehold.co" alt="Clean Code" />
+        </div>
+
+        <div class="item-details">
+          <div class="item-top">
+            <div>
+              <h3 class="item-title">Clean Code</h3>
+              <p class="item-author">by Robert C. Martin</p>
+            </div>
+            <button type="button" class="remove-btn" aria-label="Remove item">Remove</button>
+          </div>
+
+          <div class="item-bottom">
+            <div class="qty-control">
+              <button type="button" class="qty-btn">−</button>
+              <span class="qty-value">2</span>
+              <button type="button" class="qty-btn">+</button>
+            </div>
+            <span class="item-price">Rs. 3,600</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Order Summary -->
+    <aside class="summary-card">
+      <h2>Order Summary</h2>
+
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span>Subtotal (3 items)</span>
+          <span>Rs. 5,050</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery (Karachi)</span>
+          <span class="free-tag">Free</span>
+        </div>
+        <div class="summary-row">
+          <span>Member Discount</span>
+          <span>− Rs. 250</span>
+        </div>
+      </div>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <span>Rs. 4,800</span>
+      </div>
+
+      <p class="delivery-note">You unlocked free same-day delivery across Karachi!</p>
+
+      <button type="button" class="checkout-btn">Proceed to Checkout</button>
+      <button type="button" class="clear-btn">Clear Cart</button>
+    </aside>
+  </div>
+
+  <!-- Optional Empty Cart State (Use later when cart is empty) -->
+  <!--
+  <div class="empty-cart">
+    <h2>Your cart is currently empty</h2>
+    <p>Looks like you haven’t added any books yet. Explore our catalog to find your next great read.</p>
+    <a routerLink="/books" class="browse-btn">Browse Books</a>
+  </div>
+  -->
+</div>

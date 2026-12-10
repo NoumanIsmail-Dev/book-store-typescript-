@@ -1,0 +1,209 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0rem;
+  z-index: 100;
+}
+
+.navbar-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--page-width) + 3rem);
+  margin: 0.85rem auto 0;
+  background-color: #171917;
+  background:
+    linear-gradient(180deg, rgba(199, 173, 117, 0.055), transparent), rgba(23, 25, 23, 0.98);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(199, 173, 117, 0.24);
+  border-radius: 18px;
+  box-shadow:
+    0 14px 34px rgba(8, 10, 8, 0.25),
+    0 3px 8px rgba(8, 10, 8, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.navbar {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  min-height: 72px;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.logo {
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: #e2c78f;
+  text-decoration: none;
+  letter-spacing: -0.04em;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: #bdbbb1;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  padding: 0.62rem 0.72rem;
+  border-radius: 8px;
+}
+
+.nav-icon {
+  display: none;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #e2c78f;
+  background: rgba(199, 173, 117, 0.09);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #d7d3c7;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  background: #292b28;
+  transition: background 0.15s ease;
+}
+
+.cart-btn:hover,
+.cart-btn.active {
+  background: #353832;
+  color: #e2c78f;
+}
+
+.cart-badge {
+  background: #c7ad75;
+  color: #171917;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+
+.btn-login {
+  color: #bdbbb1;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+}
+
+.btn-login:hover,
+.btn-login.active {
+  color: #e2c78f;
+}
+
+.btn-register {
+  background: #c7ad75;
+  color: #171917;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(199, 173, 117, 0.16);
+}
+
+.btn-register:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(199, 173, 117, 0.24);
+}
+
+/* Basic mobile stacking */
+@media (max-width: 768px) {
+  .navbar-wrapper {
+    width: 100%;
+    margin-top: 0.5rem;
+    border-radius: 15px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  :host {
+    top: 0.5rem;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+  .nav-links {
+    position: fixed;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: calc(0.65rem + env(safe-area-inset-bottom));
+    z-index: 1;
+    width: auto;
+    justify-content: space-around;
+    gap: 0.15rem;
+    padding: 0.45rem;
+    border: 1px solid rgba(199, 173, 117, 0.28);
+    border-radius: 17px;
+    background: rgba(23, 25, 23, 0.97);
+    box-shadow:
+      0 14px 34px rgba(8, 10, 8, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .nav-links li {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav-links a {
+    min-height: 48px;
+    padding: 0.35rem 0.1rem;
+    border-radius: 11px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    font-size: clamp(0.58rem, 2.5vw, 0.72rem);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .nav-icon {
+    display: block;
+    width: 19px;
+    height: 19px;
+    flex: 0 0 auto;
+  }
+
+  .nav-links a.active {
+    background: rgba(199, 173, 117, 0.12);
+  }
+
+  .nav-links a.active .nav-icon {
+    filter: drop-shadow(0 0 5px rgba(199, 173, 117, 0.24));
+  }
+}
